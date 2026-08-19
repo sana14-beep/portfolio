@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#f5f3ff,#eaf6ff,#fff0fa);
+    color:#17172b;
+    min-height:100vh;
+}
+
+/* ================= NAVBAR ================= */
+
+header{
+    position:fixed;
+    top:20px;
+    left:4%;
+    right:4%;
+    height:70px;
+    padding:0 30px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.9);
+    border-radius:25px;
+
+    box-shadow:0 10px 35px rgba(90,70,180,0.12);
+
+    z-index:1000;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    color:#6138e8;
+}
+
+.logo span{
+    color:#ff4fa3;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#292944;
+    font-weight:500;
+    cursor:pointer;
+    position:relative;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active{
+    color:#6138e8;
+}
+
+nav a.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:100%;
+    height:3px;
+    border-radius:10px;
+    background:linear-gradient(90deg,#6038e8,#ff4fa3);
+}
+
+.contact-btn{
+    border:none;
+    padding:13px 24px;
+    border-radius:15px;
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+
+    background:linear-gradient(90deg,#6535ee,#315df5);
+    box-shadow:0 8px 20px rgba(80,70,220,.25);
+
+    transition:.3s;
+}
+
+.contact-btn:hover{
+    transform:translateY(-3px);
+}
+
+.menu{
+    display:none;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* ================= PAGES ================= */
+
+.page{
+    min-height:100vh;
+    padding:140px 8% 80px;
+
+    display:none;
+
+    animation:pageShow .6s ease;
+}
+
+.page.active-page{
+    display:block;
+}
+
+@keyframes pageShow{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= HOME ================= */
+
+.home{
+    min-height:100vh;
+    padding:150px 8% 60px;
+
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+
+    overflow:hidden;
+}
+
+.home.active-page{
+    display:flex;
+}
+
+.home-content{
+    max-width:600px;
+}
+
+.small-title{
+    display:inline-block;
+    padding:10px 20px;
+    border-radius:30px;
+
+    background:white;
+    color:#6138e8;
+
+    box-shadow:0 8px 25px rgba(90,70,180,.1);
+}
+
+.home h1{
+    font-size:70px;
+    line-height:1;
+    margin:25px 0 15px;
+
+    background:linear-gradient(90deg,#4d24e8,#2879ff,#d638b8);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.home h2{
+    font-size:25px;
+    margin-bottom:20px;
+}
+
+.home h2 span{
+    color:#6737e8;
+}
+
+.home p{
+    color:#62627a;
+    line-height:1.8;
+    max-width:530px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+}
+
+.btn{
+    padding:14px 25px;
+    border-radius:14px;
+    border:none;
+    text-decoration:none;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.primary{
+    color:white;
+    background:linear-gradient(90deg,#6332ef,#2776f7);
+}
+
+.secondary{
+    color:#352b69;
+    background:white;
+    border:1px solid #ddd6ff;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+.social{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+}
+
+.social a{
+    width:45px;
+    height:45px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:white;
+    border-radius:50%;
+    text-decoration:none;
+    color:#5530df;
+
+    box-shadow:0 7px 20px rgba(70,50,180,.12);
+
+    transition:.3s;
+}
+
+.social a:hover{
+    transform:translateY(-5px);
+    background:#6235e8;
+    color:white;
+}
+
+/* ================= PROFILE ================= */
+
+.profile-area{
+    width:440px;
+    height:440px;
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.profile-circle{
+    width:390px;
+    height:390px;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#d8d1ff,#b9e9ff,#ffd5ef);
+
+    box-shadow:
+        0 0 60px rgba(90,80,240,.2),
+        inset 0 0 30px rgba(255,255,255,.8);
+
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+
+    overflow:hidden;
+}
+
+.profile-circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ================= COMMON ================= */
+
+.section-title{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.section-title h1{
+    font-size:45px;
+    color:#34256e;
+}
+
+.section-title span{
+    color:#6637e8;
+}
+
+.section-title p{
+    color:#77758b;
+    margin-top:10px;
+}
+
+/* ================= ABOUT ================= */
+
+.about-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about-card{
+    background:rgba(255,255,255,.7);
+    padding:40px;
+    border-radius:25px;
+
+    box-shadow:0 15px 40px rgba(70,60,160,.1);
+}
+
+.about-card h2{
+    color:#6138e8;
+    margin-bottom:20px;
+}
+
+.about-card p{
+    color:#656477;
+    line-height:1.9;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.info-box{
+    padding:25px;
+    background:white;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(80,70,160,.08);
+}
+
+.info-box h3{
+    color:#6138e8;
+    margin-bottom:8px;
+}
+
+/* ================= SKILLS ================= */
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.skill-card{
+    background:white;
+    padding:30px;
+    border-radius:22px;
+
+    box-shadow:0 12px 30px rgba(70,60,160,.1);
+
+    transition:.3s;
+}
+
+.skill-card:hover{
+    transform:translateY(-8px);
+}
+
+.skill-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.skill-top h3{
+    color:#332a58;
+}
+
+.skill-top span{
+    color:#6536e9;
+    font-weight:600;
+}
+
+.bar{
+    height:10px;
+    background:#eeeef7;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(90deg,#6233eb,#287df7,#e943b4);
+}
+
+/* ================= CERTIFICATES ================= */
+
+.certificate-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.certificate{
+    background:white;
+    padding:30px;
+    border-radius:22px;
+
+    box-shadow:0 12px 30px rgba(70,60,160,.1);
+
+    transition:.3s;
+}
+
+.certificate:hover{
+    transform:translateY(-8px);
+}
+
+.certificate-icon{
+    width:65px;
+    height:65px;
+    border-radius:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:linear-gradient(135deg,#e5ddff,#d9f0ff);
+    color:#6034e8;
+
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.certificate h2{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.certificate p{
+    color:#77758a;
+}
+
+/* ================= PROJECTS ================= */
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.project{
+    background:white;
+    padding:30px;
+    border-radius:22px;
+
+    box-shadow:0 12px 30px rgba(70,60,160,.1);
+
+    transition:.3s;
+}
+
+.project:hover{
+    transform:translateY(-8px);
+}
+
+.project h2{
+    color:#5831dc;
+    margin-bottom:15px;
+}
+
+.project p{
+    color:#77758a;
+    line-height:1.7;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info,
+.contact-form{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+
+    box-shadow:0 12px 35px rgba(70,60,160,.1);
+}
+
+.contact-info h2,
+.contact-form h2{
+    color:#5c32df;
+    margin-bottom:20px;
+}
+
+.contact-item{
+    padding:18px 0;
+    border-bottom:1px solid #eee;
+
+    color:#656477;
+}
+
+.contact-item strong{
+    color:#25243b;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    border:none;
+    outline:none;
+
+    padding:15px;
+    margin-bottom:15px;
+
+    background:#f6f5fc;
+    border-radius:12px;
+
+    font-family:inherit;
+}
+
+.contact-form textarea{
+    height:150px;
+    resize:none;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    header{
+        left:3%;
+        right:3%;
+    }
+
+    nav{
+        position:absolute;
+        top:80px;
+        left:0;
+        right:0;
+
+        display:none;
+        flex-direction:column;
+        align-items:center;
+
+        padding:25px;
+
+        background:white;
+        border-radius:20px;
+
+        box-shadow:0 15px 30px rgba(50,40,120,.15);
+    }
+
+    nav.show{
+        display:flex;
+    }
+
+    .contact-btn{
+        display:none;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .home{
+        flex-direction:column;
+        text-align:center;
+        padding-top:130px;
+    }
+
+    .home h1{
+        font-size:55px;
+    }
+
+    .home p{
+        margin:auto;
+    }
+
+    .buttons,
+    .social{
+        justify-content:center;
+    }
+
+    .profile-area{
+        width:330px;
+        height:330px;
+    }
+
+    .profile-circle{
+        width:300px;
+        height:300px;
+    }
+
+    .about-container,
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+
+    .skills-grid,
+    .certificate-grid,
+    .project-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .logo{
+        font-size:21px;
+    }
+
+    .page{
+        padding:120px 6% 60px;
+    }
+
+    .home{
+        padding-left:6%;
+        padding-right:6%;
+    }
+
+    .home h1{
+        font-size:43px;
+    }
+
+    .home h2{
+        font-size:20px;
+    }
+
+    .profile-area{
+        width:280px;
+        height:280px;
+    }
+
+    .profile-circle{
+        width:250px;
+        height:250px;
+    }
+
+    .skills-grid,
+    .certificate-grid,
+    .project-grid,
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-title h1{
+        font-size:35px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        Swapna<span>.</span>
+    </div>
+
+    <nav id="navbar">
+
+        <a class="nav-link active" data-page="home">Home</a>
+
+        <a class="nav-link" data-page="about">About</a>
+
+        <a class="nav-link" data-page="skills">Skills</a>
+
+        <a class="nav-link" data-page="certificates">Certificates</a>
+
+        <a class="nav-link" data-page="projects">Projects</a>
+
+        <a class="nav-link" data-page="contact">Contact</a>
+
+    </nav>
+
+    <button class="contact-btn" onclick="openPage('contact')">
+        Contact Me
+    </button>
+
+    <div class="menu" onclick="toggleMenu()">
+        ☰
+    </div>
+
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<section id="home" class="home active-page">
+
+    <div class="home-content">
+
+        <span class="small-title">
+            👋 Hello, It's Me
+        </span>
+
+        <h1>SANMATHI</h1>
+
+        <h2>
+            Computer Science Student
+            <span>| Web Developer</span>
+        </h2>
+
+        <p>
+            I am a passionate Computer Science student who loves
+            coding, designing websites and learning new technologies.
+            I enjoy building creative and useful digital projects.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#" class="btn primary">
+                Download CV ↓
+            </a>
+
+            <button class="btn secondary"
+                    onclick="openPage('contact')">
+                Hire Me →
+            </button>
+
+        </div>
+
+        <div class="social">
+
+            <a href="#" target="_blank">Git</a>
+
+            <a href="#" target="_blank">in</a>
+
+            <a href="#" target="_blank">◎</a>
+
+            <a href="#" target="_blank">☏</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="profile-area">
+
+        <div class="profile-circle">
+
+            <!-- YOUR PHOTO -->
+            <img src="profile1.jpeg" alt="Sanmathi">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="page">
+
+    <div class="section-title">
+
+        <h1>About <span>Me</span></h1>
+
+        <p>Get to know me better</p>
+
+    </div>
+
+
+    <div class="about-container">
+
+        <div class="about-card">
+
+            <h2>Who I Am</h2>
+
+            <p>
+                Hello! I'm Sanmathi, a Computer Science student
+                passionate about technology, programming and web
+                development.
+
+                <br><br>
+
+                I enjoy solving problems, creating modern websites
+                and continuously improving my technical skills.
+                My goal is to become a skilled software developer
+                and create useful real-world applications.
+            </p>
+
+        </div>
+
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <h3>🎓 Education</h3>
+                <p>Computer Science Student</p>
+            </div>
+
+            <div class="info-box">
+                <h3>💻 Interest</h3>
+                <p>Web Development</p>
+            </div>
+
+            <div class="info-box">
+                <h3>🚀 Goal</h3>
+                <p>Software Developer</p>
+            </div>
+
+            <div class="info-box">
+                <h3>🌎 Location</h3>
+                <p>India</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+
+<section id="skills" class="page">
+
+    <div class="section-title">
+
+        <h1>My <span>Skills</span></h1>
+
+        <p>Technologies I work with</p>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+
+            <div class="skill-top">
+                <h3>HTML</h3>
+                <span>95%</span>
+            </div>
+
+            <div class="bar">
+                <div class="fill" style="width:95%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill-card">
+
+            <div class="skill-top">
+                <h3>CSS</h3>
+                <span>90%</span>
+            </div>
+
+            <div class="bar">
+                <div class="fill" style="width:90%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill-card">
+
+            <div class="skill-top">
+                <h3>JavaScript</h3>
+                <span>85%</span>
+            </div>
+
+            <div class="bar">
+                <div class="fill" style="width:85%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill-card">
+
+            <div class="skill-top">
+                <h3>React</h3>
+                <span>80%</span>
+            </div>
+
+            <div class="bar">
+                <div class="fill" style="width:80%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill-card">
+
+            <div class="skill-top">
+                <h3>Python</h3>
+                <span>75%</span>
+            </div>
+
+            <div class="bar">
+                <div class="fill" style="width:75%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="skill-card">
+
+            <div class="skill-top">
+                <h3>MySQL</h3>
+                <span>85%</span>
+            </div>
+
+            <div class="bar">
+                <div class="fill" style="width:85%"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CERTIFICATES ================= -->
+
+<section id="certificates" class="page">
+
+    <div class="section-title">
+
+        <h1>My <span>Certificates</span></h1>
+
+        <p>My learning achievements</p>
+
+    </div>
+
+
+    <div class="certificate-grid">
+
+        <div class="certificate">
+
+            <div class="certificate-icon">
+                🏆
+            </div>
+
+            <h2>AI Fundamentals</h2>
+
+            <p>
+                IBM SkillsBuild
+                <br>
+                July 2026
+            </p>
+
+        </div>
+
+
+        <div class="certificate">
+
+            <div class="certificate-icon">
+                🎓
+            </div>
+
+            <h2>Life Long Professional Skills</h2>
+
+            <p>
+                IBM SkillsBuild
+                <br>
+                July 2026
+            </p>
+
+        </div>
+
+
+        <div class="certificate">
+
+            <div class="certificate-icon">
+                📜
+            </div>
+
+            <h2>Web Development</h2>
+
+            <p>
+                Udemy
+                <br>
+                July 2023
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="page">
+
+    <div class="section-title">
+
+        <h1>Contact <span>Me</span></h1>
+
+        <p>Let's work together</p>
+
+    </div>
+
+
+    <div class="contact-container">
+
+
+        <div class="contact-info">
+
+            <h2>Get In Touch</h2>
+
+            <div class="contact-item">
+                📧 <strong>Email</strong><br>
+                sanmathiswapna@gmail.com
+            </div>
+
+            <div class="contact-item">
+                📱 <strong>Phone</strong><br>
+                +91 7975464731
+            </div>
+
+            <div class="contact-item">
+                📍 <strong>Location</strong><br>
+                India
+            </div>
+
+            <div class="contact-item">
+                💬 <strong>WhatsApp</strong><br>
+                Available for communication
+            </div>
+
+        </div>
+
+
+        <div class="contact-form">
+
+            <h2>Send Me a Message</h2>
+
+            <form onsubmit="sendMessage(event)">
+
+                <input
+                    type="text"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    placeholder="Your Email"
+                    required
+                >
+
+                <textarea
+                    placeholder="Your Message"
+                    required
+                ></textarea>
+
+                <button class="btn primary" type="submit">
+                    Send Message →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+const links = document.querySelectorAll(".nav-link");
+
+const pages = document.querySelectorAll(
+    ".home, .page"
+);
+
+
+function openPage(pageName){
+
+    /* Hide all pages */
+
+    pages.forEach(page => {
+        page.classList.remove("active-page");
+    });
+
+
+    /* Show selected page */
+
+    const selectedPage =
+        document.getElementById(pageName);
+
+    selectedPage.classList.add("active-page");
+
+
+    /* Change active menu */
+
+    links.forEach(link => {
+
+        link.classList.remove("active");
+
+        if(link.dataset.page === pageName){
+            link.classList.add("active");
+        }
+
+    });
+
+
+    /* Close mobile menu */
+
+    document
+        .getElementById("navbar")
+        .classList.remove("show");
+
+
+    /* Go to top */
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* Navigation click */
+
+links.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        const page =
+            link.getAttribute("data-page");
+
+        openPage(page);
+
+    });
+
+});
+
+
+/* Mobile menu */
+
+function toggleMenu(){
+
+    document
+        .getElementById("navbar")
+        .classList.toggle("show");
+
+}
+
+
+/* Contact form */
+
+function sendMessage(event){
+
+    event.preventDefault();
+
+    alert(
+        "Thank you! Your message has been submitted."
+    );
+
+    event.target.reset();
+
+}
+
+</script>
+
+</body>
+</html>
